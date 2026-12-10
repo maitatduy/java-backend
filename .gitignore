@@ -1,0 +1,50 @@
+# ===== Java =====
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+replay_pid*
+
+# ===== Maven =====
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# ===== Gradle =====
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ===== IntelliJ IDEA =====
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ===== Eclipse / VS Code =====
+.classpath
+.project
+.settings/
+bin/
+.vscode/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Env & secrets =====
+.env
+*.env
+application-local.yml
+application-local.properties
+
+# ===== Terraform =====
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# ===== Logs =====
+logs/
