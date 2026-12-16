@@ -96,8 +96,8 @@ Bên trong là **heap nhị phân** lưu trong mảng:
 
 | Thao tác | Độ phức tạp |
 |---|---|
-| `offer`, `poll` | O(log n) |
-| `peek` | O(1) |
+| `offer`, `poll` | `O(log n)` |
+| `peek` | `O(1)` |
 
 Lưu ý: duyệt `PriorityQueue` bằng for-each hoặc in ra **không** theo thứ tự ưu tiên. Chỉ `poll` lần lượt mới cho đúng thứ tự.
 
@@ -162,7 +162,7 @@ copy;           // [a]: bản sao độc lập
 | Là | **View** chỉ đọc bọc list gốc | **Bản sao** bất biến |
 | Thay đổi của list gốc | Nhìn thấy | Không thấy |
 | Chứa `null` | Được | Không |
-| Chi phí | O(1) | O(n) |
+| Chi phí | `O(1)` | `O(n)` |
 
 Getter trả về list nội bộ:
 
@@ -203,19 +203,19 @@ Chi tiết về thread và đồng bộ học ở phần 25. Trong Spring, bean 
 
 | Cấu trúc | Thêm | Xóa | Tìm, `contains` | Lấy theo chỉ số, khóa |
 |---|---|---|---|---|
-| `ArrayList` | O(1) cuối, O(n) giữa | O(n) | O(n) | O(1) |
-| `LinkedList` | O(1) hai đầu | O(1) hai đầu | O(n) | O(n) |
-| `HashSet`, `HashMap` | O(1) | O(1) | O(1) | O(1) |
-| `TreeSet`, `TreeMap` | O(log n) | O(log n) | O(log n) | O(log n) |
-| `ArrayDeque` | O(1) hai đầu | O(1) hai đầu | O(n) | Không có |
-| `PriorityQueue` | O(log n) | O(log n) `poll` | O(n) | O(1) `peek` |
+| `ArrayList` | `O(1)` cuối, `O(n)` giữa | `O(n)` | `O(n)` | `O(1)` |
+| `LinkedList` | `O(1)` hai đầu | `O(1)` hai đầu | `O(n)` | `O(n)` |
+| `HashSet`, `HashMap` | `O(1)` | `O(1)` | `O(1)` | `O(1)` |
+| `TreeSet`, `TreeMap` | `O(log n)` | `O(log n)` | `O(log n)` | `O(log n)` |
+| `ArrayDeque` | `O(1)` hai đầu | `O(1)` hai đầu | `O(n)` | Không có |
+| `PriorityQueue` | `O(log n)` | `O(log n)` `poll` | `O(n)` | `O(1)` `peek` |
 
-Lỗi hiệu năng hay gặp: gọi `list.contains(x)` trong vòng lặp lớn, tốn O(n bình phương). Chuyển list sang `HashSet` trước:
+Lỗi hiệu năng hay gặp: gọi `list.contains(x)` trong vòng lặp lớn, tốn `O(n bình phương)`. Chuyển list sang `HashSet` trước:
 
 ```java
 Set<Long> paidIds = new HashSet<>(paidOrderIds);
 for (Order o : orders) {
-    if (paidIds.contains(o.getId())) { ... }        // O(1) mỗi lần
+    if (paidIds.contains(o.getId())) { ... }        // `O(1)` mỗi lần
 }
 ```
 

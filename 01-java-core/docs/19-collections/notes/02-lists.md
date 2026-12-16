@@ -44,11 +44,11 @@ size = 3, capacity = 10
 
 | Thao tác | Cách làm | Độ phức tạp |
 |---|---|---|
-| `get(i)`, `set(i, x)` | Truy cập thẳng mảng | **O(1)** |
-| `add(x)` ở cuối | Gán vào ô trống | O(1) trung bình |
-| `add(i, x)` ở giữa | Dời các phần tử phía sau sang phải | **O(n)** |
-| `remove(i)` | Dời các phần tử phía sau sang trái | O(n) |
-| `contains(x)`, `indexOf(x)` | Duyệt từng phần tử | O(n) |
+| `get(i)`, `set(i, x)` | Truy cập thẳng mảng | **`O(1)`** |
+| `add(x)` ở cuối | Gán vào ô trống | `O(1)` trung bình |
+| `add(i, x)` ở giữa | Dời các phần tử phía sau sang phải | **`O(n)`** |
+| `remove(i)` | Dời các phần tử phía sau sang trái | `O(n)` |
+| `contains(x)`, `indexOf(x)` | Duyệt từng phần tử | `O(n)` |
 
 Khi mảng đầy, `ArrayList` **tạo mảng mới lớn hơn khoảng 1,5 lần** và chép toàn bộ sang:
 
@@ -79,13 +79,13 @@ null <- [An] <-> [Bình] <-> [Chi] -> null
 
 | Thao tác | `ArrayList` | `LinkedList` |
 |---|---|---|
-| `get(i)` | O(1) | **O(n)**, phải đi từng node |
-| Thêm, xóa ở đầu | O(n) | O(1) |
-| Thêm, xóa ở cuối | O(1) | O(1) |
-| Thêm, xóa ở giữa khi đã có vị trí qua iterator | O(n) | O(1) |
+| `get(i)` | `O(1)` | **`O(n)`**, phải đi từng node |
+| Thêm, xóa ở đầu | `O(n)` | `O(1)` |
+| Thêm, xóa ở cuối | `O(1)` | `O(1)` |
+| Thêm, xóa ở giữa khi đã có vị trí qua iterator | `O(n)` | `O(1)` |
 | Bộ nhớ mỗi phần tử | Một tham chiếu | Node có ba tham chiếu |
 
-Lý thuyết `LinkedList` nhanh khi chèn giữa, nhưng thực tế phải **tìm tới vị trí** đó mất O(n), và node rải rác trong bộ nhớ làm CPU chậm. Hầu như mọi trường hợp `ArrayList` nhanh hơn.
+Lý thuyết `LinkedList` nhanh khi chèn giữa, nhưng thực tế phải **tìm tới vị trí** đó mất `O(n)`, và node rải rác trong bộ nhớ làm CPU chậm. Hầu như mọi trường hợp `ArrayList` nhanh hơn.
 
 Cần thêm và lấy ở hai đầu thì dùng **`ArrayDeque`**, xem ghi chú 4. Gần như không có lý do dùng `LinkedList` trong code mới.
 

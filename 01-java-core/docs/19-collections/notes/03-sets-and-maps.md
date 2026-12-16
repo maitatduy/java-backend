@@ -21,7 +21,7 @@
 |---|---|---|---|
 | Bên trong | `HashMap` | `LinkedHashMap` | Cây đỏ đen |
 | Thứ tự duyệt | Không đảm bảo | Thứ tự thêm vào | Đã sắp xếp |
-| `add`, `contains`, `remove` | O(1) | O(1) | O(log n) |
+| `add`, `contains`, `remove` | `O(1)` | `O(1)` | `O(log n)` |
 | Chứa `null` | Một phần tử | Một phần tử | Không |
 | Yêu cầu phần tử | `equals`, `hashCode` | `equals`, `hashCode` | `Comparable` hoặc `Comparator` |
 
@@ -99,7 +99,7 @@ bucket:  [0] -> null
 | Load factor | 0,75 | Khi số phần tử vượt 75 phần trăm số bucket thì **gấp đôi** mảng và phân bố lại |
 | Ngưỡng chuyển thành cây | 8 | Bucket có từ 8 phần tử và mảng đủ lớn thì danh sách chuyển thành cây đỏ đen |
 
-Độ phức tạp `get`, `put`: **O(1)** trung bình. Nếu `hashCode` tệ làm mọi khóa rơi vào cùng bucket thì chậm dần, từ Java 8 tệ nhất là O(log n) nhờ cây.
+Độ phức tạp `get`, `put`: **`O(1)`** trung bình. Nếu `hashCode` tệ làm mọi khóa rơi vào cùng bucket thì chậm dần, từ Java 8 tệ nhất là `O(log n)` nhờ cây.
 
 Biết trước số lượng thì khai báo dung lượng để tránh phân bố lại nhiều lần. Từ Java 19 có `HashMap.newHashMap(n)` tính sẵn cho `n` phần tử.
 
@@ -153,7 +153,7 @@ Quy tắc: **khóa của Map phải bất biến**. `String`, wrapper, enum, rec
 | | `HashMap` | `LinkedHashMap` | `TreeMap` |
 |---|---|---|---|
 | Thứ tự duyệt | Không đảm bảo | Thứ tự thêm vào, hoặc thứ tự truy cập | Sắp xếp theo khóa |
-| `get`, `put` | O(1) | O(1) | O(log n) |
+| `get`, `put` | `O(1)` | `O(1)` | `O(log n)` |
 | Khóa `null` | Một khóa | Một khóa | Không |
 | Dùng khi | Mặc định | Cần giữ thứ tự, làm cache LRU | Cần khóa có thứ tự, tìm theo khoảng |
 
