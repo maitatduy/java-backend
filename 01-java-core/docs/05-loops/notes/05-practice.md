@@ -13,7 +13,10 @@
 
 ## 5.1 Cấu trúc code gợi ý
 
-Đặt code của phần này trong package `com.backend.javacore.loops`:
+Đặt code của phần này trong package `com.backend.javacore.loops`, chia thành hai package con:
+
+- `theory` chứa code gõ lại lý thuyết, mỗi file ứng với một ghi chú.
+- `exercises` chứa lời giải bài tập ở mục 5.5, mỗi bài một file.
 
 ```text
 src/main/java/com/backend/javacore/
@@ -23,17 +26,36 @@ src/main/java/com/backend/javacore/
 ├── operators/
 ├── conditionals/
 └── loops/
-    ├── ForLoops.java
-    ├── WhileLoops.java
-    ├── BreakAndContinue.java
-    └── LoopPatterns.java
+    ├── theory/
+    │   ├── ForLoops.java
+    │   ├── WhileLoops.java
+    │   ├── BreakAndContinue.java
+    │   └── LoopPatterns.java
+    └── exercises/
+        ├── Ex01SumToN.java
+        ├── Ex02MultiplicationTable.java
+        ├── Ex03StarTriangle.java
+        ├── Ex04PrimeNumbers.java
+        ├── Ex05ArrayStats.java
+        ├── Ex06ReverseAndPalindrome.java
+        ├── Ex07GuessNumber.java
+        ├── Ex08FizzBuzz.java
+        ├── Ex09Search2DArray.java
+        └── Ex10FindBug.java
 ```
 
-Mỗi file có method `main` riêng để chạy độc lập.
+Quy tắc đặt tên và tổ chức:
+
+- Tên package chỉ dùng chữ thường và phải bắt đầu bằng chữ cái, nên không đặt được `01loops`. Số thứ tự chỉ dùng cho thư mục `docs`.
+- File bài tập bắt đầu bằng `Ex01` tới `Ex10` theo đúng số bài, để IDE xếp đúng thứ tự và nhìn tên là biết bài nào.
+- Dòng đầu mỗi file khai báo package đầy đủ, ví dụ `package com.backend.javacore.loops.theory;` hoặc `package com.backend.javacore.loops.exercises;`.
+- Mỗi file có method `main` riêng để chạy độc lập.
 
 ---
 
 ## 5.2 Nội dung từng file
+
+Bảng dưới đây mô tả các file trong package `theory`.
 
 | File | Ghi chú tương ứng | Nên thể hiện |
 |---|---|---|

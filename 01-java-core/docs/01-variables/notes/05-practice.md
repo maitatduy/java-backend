@@ -13,25 +13,47 @@
 
 ## 5.1 Cấu trúc code gợi ý
 
-Đặt code của phần này trong package `com.backend.javacore.variables`, ngang hàng với package `introduction` đã có:
+Đặt code của phần này trong package `com.backend.javacore.variables`, chia thành hai package con:
+
+- `theory` chứa code gõ lại lý thuyết, mỗi file ứng với một ghi chú.
+- `exercises` chứa lời giải bài tập ở mục 5.5, mỗi bài một file.
 
 ```text
 src/main/java/com/backend/javacore/
 ├── introduction/
-│   └── HelloWorld.java
 └── variables/
-    ├── VariableDeclaration.java
-    ├── VariableTypes.java
-    ├── VariableScope.java
-    ├── DefaultValues.java
-    └── FinalAndVar.java
+    ├── theory/
+    │   ├── VariableDeclaration.java
+    │   ├── VariableTypes.java
+    │   ├── VariableScope.java
+    │   ├── DefaultValues.java
+    │   └── FinalAndVar.java
+    └── exercises/
+        ├── Ex01SwapValues.java
+        ├── Ex02NamingConvention.java
+        ├── Ex03CountObjects.java
+        ├── Ex04InstanceVsStatic.java
+        ├── Ex05Scope.java
+        ├── Ex06Shadowing.java
+        ├── Ex07DefaultValues.java
+        ├── Ex08FinalList.java
+        └── Ex09VarBytecode.java
 ```
 
-Mỗi file có method `main` riêng để chạy độc lập. Mỗi file tương ứng với một ghi chú lý thuyết.
+Quy tắc đặt tên và tổ chức:
+
+- Tên package chỉ dùng chữ thường và phải bắt đầu bằng chữ cái, nên không đặt được `01variables`. Số thứ tự chỉ dùng cho thư mục `docs`.
+- File bài tập bắt đầu bằng `Ex01` tới `Ex09` theo đúng số bài, để IDE xếp đúng thứ tự và nhìn tên là biết bài nào.
+- Dòng đầu mỗi file khai báo package đầy đủ, ví dụ `package com.backend.javacore.variables.theory;` hoặc `package com.backend.javacore.variables.exercises;`.
+- Mỗi file có method `main` riêng để chạy độc lập.
+
+Bài 3 và bài 4 cùng dùng class `Product`. Hãy tách nó thành file `Product.java` riêng trong `exercises`, hai bài đều dùng chung được mà không phải import.
 
 ---
 
 ## 5.2 Nội dung từng file
+
+Bảng dưới đây mô tả các file trong package `theory`.
 
 | File | Ghi chú tương ứng | Nên thể hiện |
 |---|---|---|
@@ -86,14 +108,14 @@ public class Counter {
 Giống phần 00-introduction, chạy từ thư mục gốc của `01-java-core`:
 
 ```powershell
-javac -d out src/main/java/com/backend/javacore/variables/*.java
-java -cp out com.backend.javacore.variables.VariableDeclaration
+javac -d out src/main/java/com/backend/javacore/variables/theory/*.java
+java -cp out com.backend.javacore.variables.theory.VariableDeclaration
 ```
 
 Hoặc chạy thẳng một file nguồn:
 
 ```powershell
-java src/main/java/com/backend/javacore/variables/VariableDeclaration.java
+java src/main/java/com/backend/javacore/variables/theory/VariableDeclaration.java
 ```
 
 Thử nhanh trong `jshell` mà không cần tạo file:

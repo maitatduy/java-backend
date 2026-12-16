@@ -13,7 +13,10 @@
 
 ## 5.1 Cấu trúc code gợi ý
 
-Đặt code của phần này trong package `com.backend.javacore.conditionals`:
+Đặt code của phần này trong package `com.backend.javacore.conditionals`, chia thành hai package con:
+
+- `theory` chứa code gõ lại lý thuyết, mỗi file ứng với một ghi chú.
+- `exercises` chứa lời giải bài tập ở mục 5.5, mỗi bài một file.
 
 ```text
 src/main/java/com/backend/javacore/
@@ -22,19 +25,36 @@ src/main/java/com/backend/javacore/
 ├── datatypes/
 ├── operators/
 └── conditionals/
-    ├── IfStatements.java
-    ├── SwitchStatements.java
-    ├── SwitchExpressions.java
-    └── CleanBranching.java
+    ├── theory/
+    │   ├── IfStatements.java
+    │   ├── SwitchStatements.java
+    │   ├── SwitchExpressions.java
+    │   └── CleanBranching.java
+    └── exercises/
+        ├── Ex01SignCheck.java
+        ├── Ex02AcademicRank.java
+        ├── Ex03DaysInMonth.java
+        ├── Ex04Calculator.java
+        ├── Ex05DayOfWeek.java
+        ├── Ex06ShippingFee.java
+        ├── Ex07FindBug.java
+        └── Ex08FlattenCode.java
 ```
 
-Mỗi file có method `main` riêng để chạy độc lập.
+Quy tắc đặt tên và tổ chức:
+
+- Tên package chỉ dùng chữ thường và phải bắt đầu bằng chữ cái, nên không đặt được `01conditionals`. Số thứ tự chỉ dùng cho thư mục `docs`.
+- File bài tập bắt đầu bằng `Ex01` tới `Ex08` theo đúng số bài, để IDE xếp đúng thứ tự và nhìn tên là biết bài nào.
+- Dòng đầu mỗi file khai báo package đầy đủ, ví dụ `package com.backend.javacore.conditionals.theory;` hoặc `package com.backend.javacore.conditionals.exercises;`.
+- Mỗi file có method `main` riêng để chạy độc lập.
 
 Dự án dùng Java 17, nên **không viết** pattern matching cho `switch`, `case null` và `when` vào các file này, vì chúng cần Java 21. Nếu muốn thử, dùng `jshell` của JDK 21 trở lên.
 
 ---
 
 ## 5.2 Nội dung từng file
+
+Bảng dưới đây mô tả các file trong package `theory`.
 
 | File | Ghi chú tương ứng | Nên thể hiện |
 |---|---|---|
